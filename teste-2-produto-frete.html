@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Produto Selecionado + Envio Especial</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --accent: #16a34a;
+      --accent-2: #15803d;
+      --warning: #f59e0b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: linear-gradient(145deg, #e2e8f0, #f8fafc);
+      color: var(--text);
+      line-height: 1.45;
+    }
+    .container {
+      max-width: 920px;
+      margin: 28px auto;
+      padding: 0 16px;
+    }
+    .hero {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 12px 28px rgba(2, 6, 23, .12);
+      border: 1px solid #e2e8f0;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      background: #dcfce7;
+      color: #166534;
+      padding: 7px 10px;
+      border-radius: 999px;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+    h1 { margin: 8px 0 12px; font-size: 30px; }
+    .subtitle { color: var(--muted); font-size: 18px; margin-bottom: 14px; }
+    .promise {
+      border-left: 4px solid #22c55e;
+      background: #f0fdf4;
+      padding: 12px;
+      margin: 16px 0;
+      border-radius: 8px;
+      font-weight: 600;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin: 20px 0;
+    }
+    .card {
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 12px;
+      background: #fff;
+    }
+    .card h3 { margin-top: 0; font-size: 16px; }
+    .price-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 12px 0 20px;
+    }
+    .price-options label {
+      border: 2px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .price-options input { margin-right: 6px; }
+    .delivery {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 10px;
+      padding: 12px;
+      margin: 16px 0;
+    }
+    .cta {
+      margin-top: 20px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    button {
+      border: 0;
+      background: var(--accent);
+      color: white;
+      font-size: 18px;
+      font-weight: 700;
+      padding: 14px 18px;
+      border-radius: 12px;
+      cursor: pointer;
+    }
+    button:hover { background: var(--accent-2); }
+    .note { color: var(--muted); font-size: 14px; }
+    .stock {
+      color: #991b1b;
+      font-weight: bold;
+      margin-top: 8px;
+    }
+    .psychology {
+      margin-top: 14px;
+      font-size: 15px;
+      color: #334155;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <section class="hero">
+      <span class="badge">Oferta selecionada</span>
+      <h1>Produto Selecionado + Envio Especial</h1>
+      <p class="subtitle">Você paga somente o frete e recebe um produto físico real.</p>
+
+      <p class="promise">“Você foi selecionado para escolher 1 item com condição diferenciada. Responda um questionário de 10 questões e escolha seu prêmio.”</p>
+
+      <div class="grid">
+        <article class="card"><h3>Acessório automotivo</h3><p>Item útil para organização e uso diário no carro.</p></article>
+        <article class="card"><h3>Item pet</h3><p>Produto funcional para rotina e bem-estar do pet.</p></article>
+        <article class="card"><h3>Organizador</h3><p>Solução prática para casa, escritório ou porta-malas.</p></article>
+        <article class="card"><h3>Ferramenta leve</h3><p>Ferramenta compacta para pequenos reparos rápidos.</p></article>
+      </div>
+
+      <p><strong>Escolha o valor do frete (teste A/B):</strong></p>
+      <div class="price-options">
+        <label><input type="radio" name="frete" value="29" checked>R$ 29</label>
+        <label><input type="radio" name="frete" value="35">R$ 35</label>
+        <label><input type="radio" name="frete" value="39">R$ 39</label>
+      </div>
+
+      <div class="delivery">
+        <strong>Entrega clara:</strong>
+        <ul>
+          <li>Produto físico.</li>
+          <li>Prazo definido após confirmação do pagamento.</li>
+          <li>Código de rastreio enviado por e-mail/WhatsApp.</li>
+        </ul>
+      </div>
+
+      <p class="psychology">✅ “Não estou comprando, só pagando envio.”<br/>✅ Produto tangível = menor desconfiança.</p>
+      <p class="stock">⚠️ Estoque real e limitado por região.</p>
+
+      <div class="cta">
+        <button id="checkoutBtn">Garantir meu produto pagando só o frete</button>
+        <span class="note">Você será redirecionado para o gateway de pagamento seguro.</span>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // Troque para o link real do seu gateway.
+    const GATEWAY_URL = "https://checkout.seu-gateway.com/pagamento";
+
+    document.getElementById("checkoutBtn").addEventListener("click", () => {
+      const selectedFrete = document.querySelector('input[name="frete"]:checked').value;
+      const params = new URLSearchParams({
+        oferta: "produto-selecionado-envio-especial",
+        frete: selectedFrete,
+        origem: "teste-2"
+      });
+      window.location.href = `${GATEWAY_URL}?${params.toString()}`;
+    });
+  </script>
+</body>
+</html>
